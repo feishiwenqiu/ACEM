@@ -1,0 +1,9 @@
+.venv/
+worker/.venv/
+worker/.venv-rocm/
+worker/vendor/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+config/config.toml

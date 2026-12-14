@@ -1,0 +1,14 @@
+# Machine-local caches and downloaded installers (uv cache, VB-CABLE driver, model downloads)
+.cache/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,36 @@
+[project]
+name = "claude-lady"
+version = "0.1.0"
+description = "Claude Lady — local MCP voice bridge for Claude Desktop (persona voice, playback, gated QQ voice send)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp>=2.3,<3",
+    "sounddevice>=0.5",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    "soxr>=0.3",
+    "pywinauto>=0.6.9; sys_platform == 'win32'",
+    "psutil>=5.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.scripts]
+claude-lady = "claude_lady.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_lady"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

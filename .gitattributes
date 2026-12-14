@@ -1,0 +1,19 @@
+# Normalize text to LF in the repo; Windows scripts keep CRLF on checkout.
+* text=auto
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf
+
+# Binary assets (audio, images, Live2D models, archives)
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.ico  binary
+*.moc3 binary
+*.zip  binary
+*.exe  binary
