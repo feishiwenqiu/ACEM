@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; worker-src 'self' blob:"
+    />
+    <title>ACEM</title>
+  </head>
+  <body>
+    <div id="stage" aria-label="角色"></div>
+
+    <div id="bubble" class="interactive" role="status" aria-live="polite" hidden></div>
+    <div id="notice" role="alert" hidden></div>
+
+    <form id="dock" class="interactive" autocomplete="off">
+      <span id="dot" class="dot" data-phase="starting" title="正在启动语音服务…"></span>
+      <select id="emotion" aria-label="情绪">
+        <option value="composed">端庄</option>
+        <option value="pleased">愉悦</option>
+        <option value="concerned">关切</option>
+        <option value="surprised">惊讶</option>
+      </select>
+      <input id="text" type="text" maxlength="300" placeholder="让她说点什么…" aria-label="要说的话" />
+      <button id="say" type="submit">说</button>
+    </form>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

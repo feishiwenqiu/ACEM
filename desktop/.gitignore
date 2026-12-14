@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+
+# Live2D Cubism Core and models are downloaded locally (npm run fetch:live2d) under their own licenses;
+# they are not redistributed in this repository.
+public/live2d/core/
+public/live2d/models/
+public/live2d/models.json

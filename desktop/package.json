@@ -1,0 +1,29 @@
+{
+  "name": "acem-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ACEM desktop companion: Live2D character with local voice (claude-lady bridge)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:fake": "node scripts/dev.mjs --fake",
+    "selftest": "node scripts/dev.mjs --fake --selftest",
+    "selftest:build": "vite build && node scripts/dev.mjs --fake --selftest --prod",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/dev.mjs --prod",
+    "fetch:live2d": "node scripts/fetch-live2d.mjs"
+  },
+  "dependencies": {
+    "@pixi/unsafe-eval": "^6.5.10",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
