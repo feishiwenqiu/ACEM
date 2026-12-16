@@ -61,7 +61,7 @@ def tool_result(fn):
 @mcp.tool(annotations=READ_ONLY)
 @tool_result
 def get_persona() -> dict:
-    """返回 Claude 大小姐的人格规范、支持的情绪(composed/pleased/concerned/surprised)与语音风格，以及完整提示词。"""
+    """返回 Claude 大小姐的人格规范、支持的情绪与语音风格，以及完整提示词。"""
     return svc().get_persona()
 
 
@@ -83,7 +83,7 @@ def list_audio_devices() -> dict:
 @tool_result
 def speak(text: str, emotion: str = "composed", output: str = "speakers") -> dict:
     """用 Claude 大小姐的声音合成并在本地播放 text（简短口语，不含代码/密钥）。
-    emotion: composed | pleased | concerned | surprised。output: speakers | virtual_cable。
+    emotion: composed | pleased | concerned | surprised | cold | serious。output: speakers | virtual_cable。
     返回 status=played 表示播放完成（这不是发送）。"""
     return svc().speak(text, emotion, output)
 

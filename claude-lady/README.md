@@ -70,7 +70,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install_mcp.ps1
 
 桌面桥接：`python -m claude_lady.bridge` 供 ACEM 桌面应用（[../desktop](../desktop/)）使用——仅 127.0.0.1、每次启动随机 token、只提供合成与取回 WAV，强制关闭 QQ 发送；父进程关闭 stdin 即退出。由桌面应用自动启动，无需手动运行。
 
-情绪：`composed`（默认）/ `pleased` / `concerned` / `surprised`，以自然语言风格指令实现，不伪造情绪数值。
+情绪支持 `composed`（默认）/ `pleased` / `concerned` / `surprised` / `cold`（阴冷）/ `serious`（严肃），由自然语言风格指令控制。
 错误码：`MODEL_UNAVAILABLE, DEVICE_NOT_FOUND, QQ_NOT_AVAILABLE, VOICE_UI_UNSUPPORTED, TARGET_MISMATCH, APPROVAL_REQUIRED, APPROVAL_TIMEOUT, CANCELLED, SEND_UNVERIFIED, BUSY`，另有 `INVALID_INPUT, JOB_NOT_FOUND, JOB_EXPIRED, SEND_DISABLED`。
 
 ## 配置

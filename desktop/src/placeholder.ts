@@ -46,6 +46,7 @@ export function createPlaceholderCharacter(container: HTMLElement): Character {
   return {
     kind: 'placeholder',
     name: 'placeholder',
+    view: svg,
     setMouth(v) {
       const k = Math.max(0, Math.min(1, v));
       mouth.setAttribute('ry', String(1.5 + k * 11));
@@ -77,12 +78,16 @@ export function createPlaceholderCharacter(container: HTMLElement): Character {
       });
     },
     react(emotion: Emotion) {
-      const color = { composed: '#f6a6bf', pleased: '#ff8fb1', concerned: '#c9b6e4', surprised: '#ffb36b' }[emotion];
+      const color = { composed: '#f6a6bf', pleased: '#ff8fb1', concerned: '#c9b6e4', surprised: '#ffb36b', cold: '#77689f', serious: '#8799ad' }[emotion];
       blushL.setAttribute('fill', color);
       blushR.setAttribute('fill', color);
     },
     headTop() {
       return svg.getBoundingClientRect().top;
+    },
+    destroy() {
+      window.removeEventListener('resize', layout);
+      svg.remove();
     },
   };
 }

@@ -58,14 +58,16 @@ def test_health(bridge):
     assert code == 200 and body["status"] == "ok" and body["tts"]["engine"] == "fake"
 
 
-def test_synthesize_then_fetch_audio(bridge):
+@pytest.mark.parametrize("emotion", ["pleased", "cold", "serious"])
+def test_synthesize_then_fetch_audio(bridge, emotion):
     svc, base = bridge
-    code, body = as_json(call(base, "POST", "/synthesize", {"text": "你好，主人。", "emotion": "pleased"}))
+    code, body = as_json(call(base, "POST", "/synthesize", {"text": "你好，主人。", "emotion": emotion}))
     assert code == 200 and body["status"] == "generated", body
     assert body["audio_url"] == f"/audio/{body['audio_id']}.wav"
     code, ctype, wav = call(base, "GET", body["audio_url"])
     assert code == 200 and ctype == "audio/wav" and wav[:4] == b"RIFF"
     assert svc.engine.calls and svc.engine.calls[0][0] == "你好，主人。"
+    assert svc.engine.calls[0][1] == svc.persona.instruct_for(emotion)
 
 
 def test_bad_emotion_is_reported(bridge):

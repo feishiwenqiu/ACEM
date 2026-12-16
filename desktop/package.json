@@ -1,8 +1,10 @@
 {
   "name": "acem-desktop",
+  "productName": "ACEM",
   "private": true,
   "version": "0.1.0",
   "description": "ACEM desktop companion: Live2D character with local voice (claude-lady bridge)",
+  "author": "ACEM contributors",
   "license": "Apache-2.0",
   "type": "module",
   "main": "electron/main.cjs",
@@ -11,19 +13,53 @@
     "dev:fake": "node scripts/dev.mjs --fake",
     "selftest": "node scripts/dev.mjs --fake --selftest",
     "selftest:build": "vite build && node scripts/dev.mjs --fake --selftest --prod",
+    "selftest:dist": "node scripts/dev.mjs --fake --selftest --packaged",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "start": "node scripts/dev.mjs --prod",
-    "fetch:live2d": "node scripts/fetch-live2d.mjs"
+    "dist": "npm run build && electron-builder --win",
+    "dist:dir": "npm run build && electron-builder --win --dir",
+    "fetch:live2d": "node scripts/fetch-live2d.mjs",
+    "test": "node --test \"test/*.test.cjs\" \"test/*.test.mjs\""
   },
-  "dependencies": {
-    "@pixi/unsafe-eval": "^6.5.10",
-    "pixi-live2d-display": "^0.4.0",
-    "pixi.js": "^6.5.10"
+  "build": {
+    "appId": "com.acem.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "package.json"
+    ],
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${productName}-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
+    }
   },
   "devDependencies": {
+    "@pixi/unsafe-eval": "^6.5.10",
     "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
   }
 }

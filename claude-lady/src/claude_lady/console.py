@@ -53,7 +53,7 @@ def main():
     txt.insert("1.0", "主人，我在这里。今天也请多多指教。")
     txt.grid(row=2, column=1, columnspan=2, sticky="w", pady=6)
     ttk.Label(f, text="情绪：").grid(row=3, column=0, sticky="w")
-    emo = ttk.Combobox(f, values=["composed", "pleased", "concerned", "surprised"], width=14, state="readonly")
+    emo = ttk.Combobox(f, values=["composed", "pleased", "concerned", "surprised", "cold", "serious"], width=14, state="readonly")
     emo.set("composed")
     emo.grid(row=3, column=1, sticky="w")
 

@@ -10,7 +10,7 @@ from .conftest import ROOT
 def test_persona_loads_and_matches_markdown():
     p = load_persona(ROOT)
     assert p.id == "claude_lady"
-    assert set(p.emotions) == {"composed", "pleased", "concerned", "surprised"}
+    assert set(p.emotions) == {"composed", "pleased", "concerned", "surprised", "cold", "serious"}
     assert p.default_emotion == "composed"
     d = p.describe()
     assert d["prompt_markdown"] == (ROOT / "persona" / "claude_lady.md").read_text(encoding="utf-8")

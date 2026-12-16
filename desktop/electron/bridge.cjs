@@ -12,6 +12,17 @@ const { EventEmitter } = require('node:events');
 const READY_TIMEOUT_MS = 30_000;
 const SYNTH_TIMEOUT_MS = 15 * 60_000; // first call may wait for the model to load
 
+/** The claude-lady venv interpreter for a given claude-lady folder. */
+function ladyPythonPath(ladyRoot) {
+  const venv = path.join(ladyRoot, '.venv');
+  return process.platform === 'win32' ? path.join(venv, 'Scripts', 'python.exe') : path.join(venv, 'bin', 'python');
+}
+
+/** True if the folder is a claude-lady checkout whose venv has been set up. */
+function isLadyRoot(dir) {
+  return Boolean(dir) && fs.existsSync(ladyPythonPath(dir));
+}
+
 class Bridge extends EventEmitter {
   /** @param {{ ladyRoot: string, engine?: string }} opts */
   constructor(opts) {
@@ -31,14 +42,15 @@ class Bridge extends EventEmitter {
   }
 
   pythonPath() {
-    const venv = path.join(this.ladyRoot, '.venv');
-    return process.platform === 'win32'
-      ? path.join(venv, 'Scripts', 'python.exe')
-      : path.join(venv, 'bin', 'python');
+    return ladyPythonPath(this.ladyRoot);
   }
 
   start() {
     if (this.proc) return;
+    if (!this.ladyRoot) {
+      this._set('error', '未找到 claude-lady 语音模块。右键托盘图标 →「选择语音模块目录…」指定它所在的文件夹。');
+      return;
+    }
     const py = this.pythonPath();
     if (!fs.existsSync(py)) {
       this._set('error', `未找到语音模块的 Python 环境：${py}。请先在 claude-lady 目录运行 scripts\\setup.ps1。`);
@@ -103,6 +115,14 @@ class Bridge extends EventEmitter {
     });
   }
 
+  /** Stop (if running) and start again once the old process has exited. */
+  restart() {
+    const proc = this.proc;
+    if (!proc) return this.start();
+    proc.once('exit', () => setImmediate(() => this.start()));
+    this.stop();
+  }
+
   stop() {
     const proc = this.proc;
     if (!proc) return;
@@ -137,6 +157,11 @@ class Bridge extends EventEmitter {
     return this._request('GET', '/health');
   }
 
+  /** The persona (claude-lady/persona), whose prompt_markdown is the chat system prompt. */
+  persona() {
+    return this._request('GET', '/persona');
+  }
+
   /** Synthesize and return the result plus the WAV bytes (renderer plays them for lip sync). */
   async synthesize(text, emotion) {
     const r = await this._request('POST', '/synthesize', { text, emotion }, { timeoutMs: SYNTH_TIMEOUT_MS });
@@ -154,4 +179,4 @@ class Bridge extends EventEmitter {
   }
 }
 
-module.exports = { Bridge };
+module.exports = { Bridge, isLadyRoot, ladyPythonPath };

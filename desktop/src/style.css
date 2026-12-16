@@ -29,8 +29,25 @@ body {
   inset: 0;
 }
 
+/* Two characters overlap for a moment while switching between regular and chibi: one fades in, the other out. */
 #stage canvas {
   display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#stage > canvas,
+#stage > svg {
+  transition: opacity 0.3s ease;
+}
+#stage > .char-hidden {
+  opacity: 0;
+}
+
+.vector-character {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(59, 42, 53, 0.16));
 }
 
 .placeholder {
@@ -54,10 +71,38 @@ body {
   font-size: 14px;
   line-height: 1.5;
   user-select: text;
+  max-height: 38vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-width: thin;
+}
+
+#bubble.thinking::after {
+  content: '';
+  display: inline-block;
+  width: 1.6em;
+  text-align: left;
+  animation: dots 1.2s steps(4, end) infinite;
+}
+@keyframes dots {
+  0% {
+    content: '';
+  }
+  25% {
+    content: '·';
+  }
+  50% {
+    content: '··';
+  }
+  75% {
+    content: '···';
+  }
 }
 
 #bubble[hidden],
-#notice[hidden] {
+#notice[hidden],
+#log[hidden] {
   display: none;
 }
 
@@ -72,6 +117,10 @@ body {
   color: #fff;
   font-size: 12px;
   line-height: 1.5;
+}
+
+#notice.clickable {
+  cursor: pointer;
 }
 
 #dock {
@@ -120,6 +169,10 @@ body {
   background: var(--accent);
   animation: pulse 0.9s ease-in-out infinite;
 }
+.dot[data-phase='thinking'] {
+  background: #8f7ad6;
+  animation: pulse 1.4s ease-in-out infinite;
+}
 @keyframes pulse {
   50% {
     transform: scale(1.5);
@@ -127,9 +180,10 @@ body {
   }
 }
 
-#emotion,
+#mode,
 #text,
-#say {
+#say,
+.icon {
   font: inherit;
   font-size: 13px;
   color: inherit;
@@ -138,8 +192,9 @@ body {
   background: transparent;
 }
 
-#emotion {
+#mode {
   flex: none;
+  max-width: 76px;
   cursor: pointer;
 }
 
@@ -160,7 +215,131 @@ body {
   cursor: pointer;
 }
 
+#say.stop {
+  background: var(--ink);
+}
+
 #say:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
+.icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.icon.unavailable {
+  opacity: 0.35;
+}
+.icon:hover,
+.icon[aria-pressed='true'] {
+  opacity: 1;
+  background: rgba(208, 96, 127, 0.12);
+}
+.icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+#log {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 62px;
+  max-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px rgba(59, 42, 53, 0.14);
+  font-size: 13px;
+}
+#log header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 4px 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+#log header button {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+#log header button:hover {
+  background: rgba(208, 96, 127, 0.12);
+}
+#log-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  user-select: text;
+  scrollbar-width: thin;
+}
+#log-list li {
+  max-width: 88%;
+  display: flex;
+  flex-direction: column;
+}
+#log-list li p {
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#log-list li time {
+  font-size: 10px;
+  opacity: 0.5;
+  margin: 1px 6px 0;
+}
+#log-list li.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+#log-list li.user p {
+  background: var(--accent);
+  color: #fff;
+}
+#log-list li.assistant {
+  align-self: flex-start;
+}
+#log-list li.assistant p {
+  background: rgba(208, 96, 127, 0.1);
+}
+#log-list li.pending p {
+  opacity: 0.7;
+}
+#log-list li.empty {
+  align-self: center;
+  max-width: none;
+  padding: 12px 0;
+  opacity: 0.6;
+  text-align: center;
 }
