@@ -1,0 +1,40 @@
+# Claude Lady V0.1 配置示例。复制为 config/config.toml 后修改。
+# 所有相对路径都相对于项目根目录；数据只写入 data/ 目录。
+
+persona_id = "claude_lady"          # 固定，仅允许 claude_lady
+
+[tts]
+engine = "cosyvoice"                # cosyvoice | fake（fake 仅用于测试，生成提示音）
+worker_python = "worker/.venv/Scripts/python.exe"
+worker_script = "worker/app.py"
+model_dir = "data/models/Fun-CosyVoice3-0.5B"
+device = "auto"                     # auto | cpu | cuda（ROCm 的 PyTorch 也报告为 cuda）
+host = "127.0.0.1"
+port = 50731
+startup_timeout_s = 600             # 首次加载模型（CPU）可能较慢
+request_timeout_s = 600
+idle_unload_s = 900                 # 空闲多少秒后终止 worker 释放内存/显存；0 = 不卸载
+max_text_chars = 300
+speed = 0.95
+mode = "instruct"                   # instruct：按风格/情绪指令合成；zero_shot：仅复刻参考音色的韵律
+preload = true                      # MCP 启动时后台加载模型并预热（避免首次调用超时）；空闲 idle_unload_s 后仍会卸载
+
+[voice]
+# 参考音色：必须是合法授权的声音。未提供正式素材前使用上游示例（临时音色）。
+version = "temp-upstream-sample-v1"
+temporary = true
+prompt_wav = "worker/vendor/CosyVoice/asset/zero_shot_prompt.wav"
+prompt_text = "希望你以后能够做的比我还好呦。"
+
+[audio]
+# 设备按名称匹配（子串，不区分大小写），每次使用时重新查询，不硬编码数字 ID。
+speakers = ""                       # 空 = 系统默认输出
+virtual_cable = "CABLE Input"       # VB-CABLE 的播放端
+output_retention_hours = 24
+
+[qq]
+send_enabled = false                # 最高优先级开关：默认关闭
+adapter = "disabled"                # disabled | manual（人工辅助：确认后把 WAV 放进剪贴板，由主人手动粘贴，不算原生语音条）| windows_ui（原生语音，未验证前一律拒绝）| mock
+group_whitelist = []                # 例：["Claude 测试群"]，必须与 QQ 中群名完全一致
+job_ttl_s = 300
+approval_timeout_s = 120

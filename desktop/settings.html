@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*"
+    />
+    <title>ACEM 设置</title>
+  </head>
+  <body>
+    <main>
+      <h1>ACEM 设置</h1>
+
+      <section id="sec-chat" aria-labelledby="h-chat">
+        <h2 id="h-chat">对话</h2>
+
+        <div class="row">
+          <label for="engine">对话引擎</label>
+          <select id="engine" data-key="chat.engine">
+            <option value="auto">自动</option>
+            <option value="claude-code">本机 Claude Code</option>
+            <option value="api">Claude API Key</option>
+          </select>
+        </div>
+        <p class="hint">自动：有 API Key 就用 API Key，否则用这台电脑上已登录的 Claude Code。</p>
+        <p id="engine-status" class="status"></p>
+
+        <div class="row" id="key-row">
+          <label for="key">API Key</label>
+          <div class="inline">
+            <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…（只保存在本机，加密）" />
+            <button id="key-save" type="button">保存</button>
+            <button id="key-clear" type="button" class="quiet">清除</button>
+          </div>
+        </div>
+        <p id="key-status" class="status"></p>
+
+        <div class="row">
+          <label for="model">模型</label>
+          <select id="model" data-key="chat.model">
+            <option value="claude-opus-5-5">Claude Opus 5.5（默认）</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5（最快、最省）</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="effort">思考强度</label>
+          <select id="effort" data-key="chat.effort">
+            <option value="low">低（回复最快，适合闲聊）</option>
+            <option value="medium">中</option>
+            <option value="high">高</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label for="history">记住最近</label>
+          <div class="inline">
+            <input id="history" type="number" min="2" max="40" step="1" data-key="chat.historyTurns" />
+            <span>轮对话</span>
+          </div>
+        </div>
+
+        <details>
+          <summary>高级</summary>
+          <div class="row">
+            <label for="base-url">API 地址</label>
+            <input id="base-url" type="url" spellcheck="false" placeholder="默认 https://api.anthropic.com" data-key="chat.baseUrl" />
+          </div>
+          <p class="hint">只在 API Key 引擎下使用，例如公司的网关。留空即官方地址。</p>
+        </details>
+
+        <div class="actions">
+          <button id="test" type="button">测试连接</button>
+          <button id="clear-history" type="button" class="quiet">清空对话记忆</button>
+          <span id="test-result" class="status" role="status"></span>
+        </div>
+
+        <p class="hint">
+          隐私：你和她说的话会发给 Anthropic 生成回复——用 API Key 时记在该 Key 的账户上；用本机 Claude Code
+          时走你登录的 Claude 账号和额度（以无工具、无 MCP 的独立方式运行，不会读写你的文件）。语音合成全部在本机完成。
+        </p>
+      </section>
+
+      <section id="sec-voice" aria-labelledby="h-voice">
+        <h2 id="h-voice">语音</h2>
+        <label class="check"><input type="checkbox" data-key="voice.autoSpeak" /> 自动朗读回复</label>
+        <p id="voice-status" class="status"></p>
+        <p id="lady-root" class="status mono"></p>
+        <div class="actions">
+          <button id="choose-lady" type="button">选择语音模块目录…</button>
+          <button id="restart-voice" type="button" class="quiet">重启语音服务</button>
+        </div>
+      </section>
+
+      <section id="sec-character" aria-labelledby="h-character">
+        <h2 id="h-character">角色</h2>
+        <div class="row">
+          <label for="char-variant">当前形象</label>
+          <select id="char-variant" data-key="character.variant">
+            <option value="regular">常规</option>
+            <option value="chibi">Q版</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="char-regular">常规形象</label>
+          <select id="char-regular" data-key="character.regular"></select>
+        </div>
+        <div class="row">
+          <label for="char-chibi">Q版形象</label>
+          <select id="char-chibi" data-key="character.chibi"></select>
+        </div>
+        <p class="hint" id="char-credit"></p>
+        <p class="hint">工具条上的 ⇄ 按钮和托盘菜单「形象」也能切换。</p>
+        <div class="row">
+          <label for="scale">大小</label>
+          <div class="inline">
+            <input id="scale" type="range" min="70" max="150" step="5" />
+            <span id="scale-value" class="value"></span>
+          </div>
+        </div>
+        <p class="hint">也可以把鼠标放在她身上，按住 Ctrl 滚动滚轮调整。</p>
+        <label class="check"><input type="checkbox" data-key="behavior.greeting" /> 启动时问候</label>
+        <label class="check"><input type="checkbox" data-key="behavior.tapTalk" /> 点她时回应</label>
+        <div class="row">
+          <label for="idle">闲时搭话</label>
+          <select id="idle" data-key="behavior.idleMinutes" data-number>
+            <option value="0">关闭</option>
+            <option value="10">每 10 分钟</option>
+            <option value="30">每 30 分钟</option>
+            <option value="60">每 60 分钟</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="sec-window" aria-labelledby="h-window">
+        <h2 id="h-window">窗口</h2>
+        <label class="check"><input type="checkbox" data-key="window.alwaysOnTop" /> 总在最前</label>
+        <div class="row">
+          <label for="hotkey">呼出快捷键</label>
+          <div class="inline">
+            <input id="hotkey" type="text" readonly placeholder="点这里，再按下组合键" />
+            <button id="hotkey-off" type="button" class="quiet">关闭</button>
+          </div>
+        </div>
+        <p id="hotkey-status" class="status"></p>
+        <label class="check" id="login-row"><input type="checkbox" data-key="window.openAtLogin" /> 开机时启动</label>
+        <p id="login-hint" class="hint" hidden>开机启动只对安装版 / 便携版 ACEM.exe 生效，从源码运行时不会注册。</p>
+      </section>
+
+      <footer>
+        <span id="version"></span>
+        <span id="saved" class="saved" aria-live="polite"></span>
+      </footer>
+    </main>
+    <script type="module" src="/src/settings.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws://127.0.0.1:* ws://localhost:*; worker-src 'self' blob:"
+    />
+    <title>ACEM</title>
+  </head>
+  <body>
+    <div id="stage" aria-label="角色"></div>
+
+    <div id="bubble" class="interactive" role="status" aria-live="polite" hidden></div>
+    <div id="notice" class="interactive" role="alert" hidden></div>
+
+    <section id="log" class="interactive" aria-label="对话记录" hidden>
+      <header>
+        <span>对话记录</span>
+        <button id="log-close" type="button" title="收起" aria-label="收起对话记录">×</button>
+      </header>
+      <ol id="log-list"></ol>
+    </section>
+
+    <form id="dock" class="interactive" autocomplete="off">
+      <span id="dot" class="dot" data-phase="starting" title="正在启动语音服务…"></span>
+      <select id="mode" aria-label="模式" title="聊天：她来回答；念：让她照读">
+        <option value="chat">聊天</option>
+        <option value="composed">念·端庄</option>
+        <option value="pleased">念·愉悦</option>
+        <option value="concerned">念·关切</option>
+        <option value="surprised">念·惊讶</option>
+        <option value="cold">念·阴冷</option>
+        <option value="serious">念·严肃</option>
+      </select>
+      <input id="text" type="text" maxlength="2000" placeholder="和她说点什么…" aria-label="要说的话" />
+      <button id="say" type="submit" title="发送（Enter）；Esc 打断">发送</button>
+      <button id="swap" class="icon" type="button" title="切换常规 / Q版" aria-label="切换常规 / Q版形象">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11.5l-3-3M16 13H4.5l3 3" /></svg>
+      </button>
+      <button id="log-btn" class="icon" type="button" title="对话记录" aria-label="对话记录" aria-pressed="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M4 10h12M4 15h8" /></svg>
+      </button>
+      <button id="gear" class="icon" type="button" title="设置" aria-label="设置">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="2.6" />
+          <path
+            d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6"
+          />
+        </svg>
+      </button>
+    </form>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
